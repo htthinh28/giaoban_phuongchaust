@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "phuong-chau-van-hanh",
+    "slug": "phuong-chau-van-hanh",
+    "version": "1.0.0",
+    "web": {
+      "bundler": "metro",
+      "output": "single" 
+    }
+  }
+}

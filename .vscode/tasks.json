@@ -1,0 +1,19 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "expo-web-8082",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"expo",
+				"start",
+				"--web",
+				"--port",
+				"8082"
+			],
+			"isBackground": true,
+			"group": "build"
+		}
+	]
+}

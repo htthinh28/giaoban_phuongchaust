@@ -1,0 +1,85 @@
+import React from 'react';
+import { StatusBar, StyleSheet, Text, View } from 'react-native';
+
+import { PHAN_HE_HE_THONG } from './src/cau-hinh/hang-so-he-thong';
+import DieuHuongTong from './src/dieu-huong/dieu-huong-tong';
+import VungLamViec from './src/thanh-phan-dung-chung/vung-lam-viec';
+import { usePersistentWebRouteState } from './src/tien-ich/dieu-huong-web';
+
+class AppErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { error: null };
+  }
+
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+
+  componentDidCatch(error, info) {
+    console.error('AppErrorBoundary:', error, info);
+  }
+
+  render() {
+    if (!this.state.error) {
+      return this.props.children;
+    }
+
+    return (
+      <View style={styles.errorWrap}>
+        <Text style={styles.errorTitle}>Ứng dụng gặp lỗi runtime</Text>
+        <Text style={styles.errorText}>{String(this.state.error?.message || this.state.error)}</Text>
+      </View>
+    );
+  }
+}
+
+export default function App() {
+  const [phanHeHienTai, setPhanHeHienTai] = usePersistentWebRouteState(
+    'module',
+    'GIAO_BAN',
+    PHAN_HE_HE_THONG.map((item) => item.id),
+  );
+
+  return (
+    <View style={styles.container}>
+      <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
+      <AppErrorBoundary>
+        <DieuHuongTong
+          phanHeHienTai={phanHeHienTai}
+          setPhanHeHienTai={setPhanHeHienTai}
+        >
+          <VungLamViec moduleHienTai={phanHeHienTai} />
+        </DieuHuongTong>
+      </AppErrorBoundary>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F8FAFC',
+  },
+  errorWrap: {
+    flex: 1,
+    padding: 24,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#FFF1F2',
+  },
+  errorTitle: {
+    marginBottom: 12,
+    color: '#BE123C',
+    fontSize: 22,
+    fontWeight: '700',
+    textAlign: 'center',
+  },
+  errorText: {
+    maxWidth: 900,
+    color: '#881337',
+    fontSize: 15,
+    lineHeight: 22,
+    textAlign: 'center',
+  },
+});
