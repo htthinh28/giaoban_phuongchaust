@@ -3,10 +3,11 @@
  */
 
 export const GB_TABS = [
-  { id: 'DASHBOARD', label: 'Dashboard AI' },
+  { id: 'DASHBOARD_AI', label: 'Dashboard AI' },
+  { id: 'HUDDLE_TAP_DOAN', label: 'Huddle tập đoàn' },
   { id: 'NHAP_LIEU', label: 'Nhập liệu giao ban' },
-  { id: 'BENH_NANG', label: 'Bệnh nặng (SBAR)' },
   { id: 'THONG_BAO', label: 'Chỉ đạo Ban Giám đốc' },
+  { id: 'BENH_THEO_DOI', label: 'Bệnh nặng (SBAR)' },
 ];
 
 export const MUC_DO = {

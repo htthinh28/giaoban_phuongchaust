@@ -8,6 +8,7 @@ import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image } from 'rea
 // PHƯƠNG CHÂU IOS FIX 1: Đổi CấuHình thành CauHinh (Không dấu)
 import * as CauHinh from '../cau-hinh/hang-so-he-thong';
 import { kinhThanhBen, kinhTheNhe, morphNutChon, morphNutLom } from '../cau-hinh/giao-dien-morphism';
+import { locPhanHeTheoQuyen } from '../cau-hinh/phan-quyen-nguoi-dung';
 import * as KhoLuuTru from '../kho-du-lieu/luu-tru-nguoi-dung';
 
 // PHƯƠNG CHÂU IOS FIX 2: Fallback an toàn
@@ -22,8 +23,8 @@ const KINH_CHAN = kinhTheNhe(0.22);
 const KINH_USER = kinhTheNhe(0.26);
 
 export default function ThanhBenPC({ phanHeHienTai, setPhanHeHienTai }) {
-  // Lấy dữ liệu an toàn qua Optional Chaining
   const nguoiDung = KhoLuuTru?.layThongTinNguoiDung?.() || { ten: 'Bác sĩ Phương Châu', chucVu: 'Hệ thống' };
+  const danhSachHienThi = locPhanHeTheoQuyen(nguoiDung.chucVu, DANH_SACH);
 
   return (
     <View style={styles.container}>
@@ -43,8 +44,9 @@ export default function ThanhBenPC({ phanHeHienTai, setPhanHeHienTai }) {
       <ScrollView showsVerticalScrollIndicator={false} style={styles.menuScroll}>
         <Text style={styles.menuGroupTitle}>QUẢN TRỊ & LÂM SÀNG</Text>
 
-        {DANH_SACH.length > 0 ? DANH_SACH.map((phanHe) => {
+        {danhSachHienThi.length > 0 ? danhSachHienThi.map((phanHe) => {
           const isActive = phanHeHienTai === phanHe.id;
+          const badge = phanHe.trangThai === 'coming-soon' ? ' · sắp ra' : phanHe.trangThai === 'beta' ? ' · beta' : '';
           return (
             <TouchableOpacity
               key={phanHe.id}
@@ -53,7 +55,7 @@ export default function ThanhBenPC({ phanHeHienTai, setPhanHeHienTai }) {
             >
               <Text style={styles.menuIcon}>{phanHe.icon || '🔹'}</Text>
               <Text style={[styles.menuText, isActive && styles.menuTextActive]}>
-                {phanHe.ten}
+                {phanHe.ten}{badge}
               </Text>
             </TouchableOpacity>
           );

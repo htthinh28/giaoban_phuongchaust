@@ -27,8 +27,26 @@ export const MODULE_IDS = {
   TIEP_NHAN:       'tiep-nhan-va-quan-ly-khach-hang',
   CONG_THONG_TIN:  'cong-thong-tin-khach-hang',
   QUAN_TRI:        'quan-tri-he-thong',
-  GIAO_BAN:        'giao-ban',        // ✅ Đã thêm
-  KPI:             'quan-ly-kpis'
+  GIAO_BAN:        'giao-ban',
+  CLINICAL_PATHWAY:'clinical-pathway',
+  KPI:             'quan-ly-kpis',
+};
+
+/** Ánh xạ ID phân hệ (hang-so-he-thong) → ID quyền truy cập */
+export const MAP_PHAN_HE_TO_MODULE = {
+  GIAO_BAN:       MODULE_IDS.GIAO_BAN,
+  DINH_DUONG:     MODULE_IDS.DINH_DUONG,
+  LIEN_KET:       MODULE_IDS.CLINICAL_PATHWAY,
+  PORTAL:         MODULE_IDS.CONG_THONG_TIN,
+  DA_KHOA:        MODULE_IDS.GIAO_BAN,
+  NHI_KHOA:       MODULE_IDS.DINH_DUONG,
+  QLCL:           MODULE_IDS.CHAT_LUONG,
+  DIEU_DUONG:     MODULE_IDS.DIEU_DUONG,
+  HCNS:           MODULE_IDS.NHAN_SU,
+  QTHT:           MODULE_IDS.QUAN_TRI,
+  TNKH:           MODULE_IDS.TIEP_NHAN,
+  KPI:            MODULE_IDS.KPI,
+  SAN_PHU_KHOA:   MODULE_IDS.GIAO_BAN,
 };
 
 // ── MA TRẬN PHÂN QUYỀN ──────────────────────────────────────────────────────
@@ -38,7 +56,8 @@ export const QUYEN_TRUY_CAP = {
     MODULE_IDS.CHAT_LUONG,
     MODULE_IDS.KE_HOACH,
     MODULE_IDS.DINH_DUONG,
-    MODULE_IDS.GIAO_BAN,   // ✅ Thêm giao-ban
+    MODULE_IDS.GIAO_BAN,
+    MODULE_IDS.CLINICAL_PATHWAY,
   ],
 
   // Điều dưỡng viên: điều dưỡng, chất lượng, tiếp nhận, giao ban
@@ -66,7 +85,10 @@ export const QUYEN_TRUY_CAP = {
     MODULE_IDS.NHAN_SU,
     MODULE_IDS.QUAN_TRI,
     MODULE_IDS.KPI,
-    MODULE_IDS.GIAO_BAN,   // ✅ Thêm giao-ban
+    MODULE_IDS.GIAO_BAN,
+    MODULE_IDS.DINH_DUONG,
+    MODULE_IDS.CLINICAL_PATHWAY,
+    MODULE_IDS.TIEP_NHAN,
   ],
 
   // Ban Giám Đốc: tất cả module trừ quản trị hệ thống kỹ thuật
@@ -79,6 +101,8 @@ export const QUYEN_TRUY_CAP = {
     MODULE_IDS.TIEP_NHAN,
     MODULE_IDS.KPI,
     MODULE_IDS.GIAO_BAN,
+    MODULE_IDS.CLINICAL_PATHWAY,
+    MODULE_IDS.CONG_THONG_TIN,
   ],
 
   // Admin kỹ thuật: full quyền
@@ -110,6 +134,26 @@ export const layDanhSachModule = (chucVu) => {
   if (!chucVu) return [];
   const ds = QUYEN_TRUY_CAP[chucVu];
   if (!ds) return [];
-  if (ds.includes('all')) return Object.values(MODULE_IDS); // Admin thấy tất cả
+  if (ds.includes('all')) return Object.values(MODULE_IDS);
   return ds;
+};
+
+/**
+ * Kiểm tra quyền truy cập theo ID phân hệ (GIAO_BAN, DINH_DUONG...).
+ */
+export const kiemTraQuyenPhanHe = (chucVu, phanHeId) => {
+  if (!chucVu || !phanHeId) return false;
+  const moduleId = MAP_PHAN_HE_TO_MODULE[phanHeId];
+  if (!moduleId) return false;
+  return kiemTraQuyen(chucVu, moduleId);
+};
+
+/**
+ * Lọc danh sách phân hệ theo quyền người dùng.
+ */
+export const locPhanHeTheoQuyen = (chucVu, danhSachPhanHe = []) => {
+  if (!chucVu) return danhSachPhanHe;
+  const ds = QUYEN_TRUY_CAP[chucVu];
+  if (ds?.includes('all')) return danhSachPhanHe;
+  return danhSachPhanHe.filter((item) => kiemTraQuyenPhanHe(chucVu, item.id));
 };

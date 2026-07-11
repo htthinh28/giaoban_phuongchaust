@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StatusBar, StyleSheet, Text, View } from 'react-native';
 
 import { PHAN_HE_HE_THONG } from './src/cau-hinh/hang-so-he-thong';
+import { locPhanHeTheoQuyen } from './src/cau-hinh/phan-quyen-nguoi-dung';
 import DieuHuongTong from './src/dieu-huong/dieu-huong-tong';
+import { layThongTinNguoiDung } from './src/kho-du-lieu/luu-tru-nguoi-dung';
 import NenBoiCanhMorph from './src/thanh-phan-dung-chung/nen-boi-canh-morph';
 import VungLamViec from './src/thanh-phan-dung-chung/vung-lam-viec';
 import { usePersistentWebRouteState } from './src/tien-ich/dieu-huong-web';
@@ -36,10 +38,18 @@ class AppErrorBoundary extends React.Component {
 }
 
 export default function App() {
+  const nguoiDung = layThongTinNguoiDung();
+  const phanHeDuocPhep = useMemo(
+    () => locPhanHeTheoQuyen(nguoiDung.chucVu, PHAN_HE_HE_THONG),
+    [nguoiDung.chucVu],
+  );
+  const allowedIds = phanHeDuocPhep.map((item) => item.id);
+  const defaultModule = allowedIds.includes('GIAO_BAN') ? 'GIAO_BAN' : (allowedIds[0] || 'GIAO_BAN');
+
   const [phanHeHienTai, setPhanHeHienTai] = usePersistentWebRouteState(
     'module',
-    'GIAO_BAN',
-    PHAN_HE_HE_THONG.map((item) => item.id),
+    defaultModule,
+    allowedIds,
   );
 
   return (

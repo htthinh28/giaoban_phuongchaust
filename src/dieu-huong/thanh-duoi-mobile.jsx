@@ -2,12 +2,14 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { kinhThanhDuoi } from '../cau-hinh/giao-dien-morphism';
 import { PHAN_HE_HE_THONG, MAU_SAC } from '../cau-hinh/hang-so-he-thong';
+import { locPhanHeTheoQuyen } from '../cau-hinh/phan-quyen-nguoi-dung';
+import { layThongTinNguoiDung } from '../kho-du-lieu/luu-tru-nguoi-dung';
 
 const KINH_DUOI = kinhThanhDuoi();
 
 export default function ThanhDuoiMobile({ phanHeHienTai, setPhanHeHienTai }) {
-  // Chỉ lấy 4 phân hệ quan trọng nhất để hiện thị dưới thanh mobile cho gọn
-  const menuRutGon = PHAN_HE_HE_THONG.slice(0, 4);
+  const nguoiDung = layThongTinNguoiDung();
+  const menuRutGon = locPhanHeTheoQuyen(nguoiDung.chucVu, PHAN_HE_HE_THONG).slice(0, 4);
 
   return (
     <View style={styles.container}>

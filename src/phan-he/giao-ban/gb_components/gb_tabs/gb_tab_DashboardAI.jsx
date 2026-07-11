@@ -10,6 +10,7 @@ import {
   saveDashboardMetricsForDate,
 } from '../gb_shared/DashboardMetricStore.jsx';
 import { thucThiInVaLuuTru } from '../../gb_hooks/gb_service_Printing.js';
+import { phanTichXuHuongAI } from '../../gb_api/gb_api_Logic.js';
 
 const APP_FONT_FAMILY = 'System';
 const COLUMN_COUNT = 10;
@@ -55,6 +56,8 @@ export default function GbTabDashboardAI() {
   const [fromDate, setFromDate] = useState('');
   const [toDate, setToDate] = useState(todayStr);
   const [dangIn, setDangIn] = useState(false);
+  const [dangPhanTichAI, setDangPhanTichAI] = useState(false);
+  const [ketQuaAI, setKetQuaAI] = useState('');
 
   const loadDashboard = useCallback(async () => {
     setLoading(true);
@@ -123,6 +126,29 @@ export default function GbTabDashboardAI() {
       Alert.alert('Lỗi', e.message);
     } finally {
       setDangIn(false);
+    }
+  };
+
+  const handlePhanTichAI = async () => {
+    if (dangPhanTichAI) return;
+    setDangPhanTichAI(true);
+    try {
+      const summary = rows
+        .filter((item) => !item.isHeader)
+        .slice(0, 20)
+        .map((item) => ({
+          chiSo: item.label,
+          homNay: item.today,
+          homQua: item.yesterday,
+          tuan: item.weekSum,
+          thang: item.monthSum,
+        }));
+      const ketQua = await phanTichXuHuongAI({ ngay: selectedDate.toLocaleDateString('vi-VN'), summary });
+      setKetQuaAI(String(ketQua || 'Không nhận được phản hồi từ AI.'));
+    } catch (_error) {
+      Alert.alert('Lỗi AI', 'Không thể phân tích xu hướng. Kiểm tra EXPO_PUBLIC_GEMINI_API_KEY.');
+    } finally {
+      setDangPhanTichAI(false);
     }
   };
 
@@ -323,9 +349,20 @@ export default function GbTabDashboardAI() {
             <TouchableOpacity style={styles.btnExcel} onPress={handleExportExcel}>
               <Text style={styles.btnTextWhite}>Xuất Excel</Text>
             </TouchableOpacity>
+
+            <TouchableOpacity style={styles.btnAI} onPress={handlePhanTichAI} disabled={dangPhanTichAI}>
+              <Text style={styles.btnTextWhite}>{dangPhanTichAI ? 'AI đang phân tích...' : 'Phân tích AI'}</Text>
+            </TouchableOpacity>
           </View>
         </View>
       </View>
+
+      {ketQuaAI ? (
+        <View style={styles.aiBox}>
+          <Text style={styles.aiTitle}>Đề xuất cải tiến (Gemini AI)</Text>
+          <Text style={styles.aiText}>{ketQuaAI}</Text>
+        </View>
+      ) : null}
 
       <View style={styles.hlContainer}>
         {kpiData.map((kpi, index) => (
@@ -511,6 +548,33 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderRadius: 6,
+  },
+  btnAI: {
+    backgroundColor: '#7C3AED',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 6,
+  },
+  aiBox: {
+    backgroundColor: '#F5F3FF',
+    borderWidth: 1,
+    borderColor: '#DDD6FE',
+    borderRadius: 10,
+    padding: 16,
+    marginBottom: 15,
+  },
+  aiTitle: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#5B21B6',
+    marginBottom: 8,
+    fontFamily: APP_FONT_FAMILY,
+  },
+  aiText: {
+    fontSize: 13,
+    color: '#312E81',
+    lineHeight: 20,
+    fontFamily: APP_FONT_FAMILY,
   },
   btnTextWhite: {
     color: '#FFF',

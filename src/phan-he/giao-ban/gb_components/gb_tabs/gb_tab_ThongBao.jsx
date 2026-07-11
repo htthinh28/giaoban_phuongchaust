@@ -12,9 +12,7 @@ import {
 import * as DocumentPicker from 'expo-document-picker';
 import { GB_HeaderSection, GB_Badge } from '../gb_shared/gb_common_UI';
 import { luuDuLieu, layDuLieu } from '../gb_shared/TienIchLuuTru';
-
-const KEY_ACTIVE  = 'CHỈ_ĐẠO_ĐANG_CHẠY';
-const KEY_ARCHIVE = 'KHO_LƯU_TRỮ_CHỈ_ĐẠO';
+import { luuChiDao, taiChiDao } from '../../gb_api/gb_chi_dao_service';
 
 const tinhTrangThaiDoc = (item) => {
   const soKhoaDaXem = item.daXem?.length ?? 0;
@@ -33,13 +31,12 @@ export default function GbTabThongBao() {
 
   useEffect(() => {
     const fetchData = async () => {
-      const rawActive = await layDuLieu(KEY_ACTIVE, []);
-      const rawArchive = await layDuLieu(KEY_ARCHIVE, []);
-      setActiveDirs(Array.isArray(rawActive) ? rawActive : []);
-      setArchivedDirs(Array.isArray(rawArchive) ? rawArchive : []);
+      const { active, archived } = await taiChiDao();
+      setActiveDirs(active);
+      setArchivedDirs(archived);
     };
     fetchData();
-    const interval = setInterval(fetchData, 3000);
+    const interval = setInterval(fetchData, 5000);
     return () => clearInterval(interval);
   }, []);
 
@@ -105,7 +102,7 @@ export default function GbTabThongBao() {
       const currentList = Array.isArray(activeDirs) ? activeDirs : [];
       const updated = [newDirective, ...currentList];
       setActiveDirs(updated);
-      await luuDuLieu(KEY_ACTIVE, updated);
+      await luuChiDao(updated, archivedDirs);
 
       // 2. ✅ ĐỒNG BỘ LÊN HEADER CHUNG (Kế thừa dữ liệu cũ, chỉ đè Thông báo và File)
       const summaryCu = await layDuLieu('GLOBAL_DASHBOARD_SUMMARY', {});
@@ -137,8 +134,7 @@ export default function GbTabThongBao() {
 
       setArchivedDirs(updatedArchive);
       setActiveDirs(updatedActive);
-      await luuDuLieu(KEY_ARCHIVE, updatedArchive);
-      await luuDuLieu(KEY_ACTIVE,  updatedActive);
+      await luuChiDao(updatedActive, updatedArchive);
 
       if (updatedActive.length === 0) {
         const summaryCu = await layDuLieu('GLOBAL_DASHBOARD_SUMMARY', {});
