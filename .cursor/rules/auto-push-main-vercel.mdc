@@ -1,0 +1,26 @@
+---
+description: Sau khi sửa code, tự commit và push lên main để Vercel deploy
+alwaysApply: true
+---
+
+# Auto push main + Vercel
+
+Sau khi hoàn thành thay đổi code trong repo này:
+
+1. **Commit và push lên `main`** trừ khi user yêu cầu không push.
+2. Vercel tự deploy từ `main` — không cần deploy thủ công nếu push thành công.
+3. Repo remote: `https://github.com/htthinh28/giaoban_phuongchaust`
+4. Thư mục dự án: `phuong-chau-van-hanh/`
+
+## Quy trình
+
+- `git status` + `git diff` trước khi commit
+- Không commit `.env`, secrets, hoặc `node_modules/`
+- Message commit ngắn gọn, mô tả **why**
+- Sau push: xác nhận với user rằng Vercel sẽ redeploy (~1–2 phút)
+
+## Ngoại lệ
+
+- Không push nếu user nói "đừng push", "chỉ sửa local", hoặc "chưa deploy"
+- Không force push lên `main`
+- Không amend commit đã push

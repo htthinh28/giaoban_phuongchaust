@@ -37,7 +37,7 @@ export const URL_LOGO = 'https://i.ibb.co/PvxK81Px/logo-pc.png';
 export const PHAN_HE_HE_THONG = [
   { id: 'GIAO_BAN', ten: 'Giao ban lâm sàng', tenGon: 'Giao ban', icon: '🤝', trangThai: 'active' },
   { id: 'DINH_DUONG', ten: 'CDSS dinh dưỡng', tenGon: 'Dinh dưỡng', icon: '🍎', trangThai: 'active' },
-  { id: 'LIEN_KET', ten: 'Clinical pathway', tenGon: 'Pathway', icon: '🧭', trangThai: 'active' },
+  { id: 'LIEN_KET', ten: 'Clinical pathway', tenGon: 'Pathway', icon: '🧭', trangThai: 'beta' },
   { id: 'PORTAL', ten: 'Cổng nhân viên', tenGon: 'Cổng NV', icon: '🌐', trangThai: 'coming-soon' },
   { id: 'DA_KHOA', ten: 'Khối đa khoa', tenGon: 'Đa khoa', icon: '🩺', trangThai: 'coming-soon' },
   { id: 'NHI_KHOA', ten: 'Nhi khoa', tenGon: 'Nhi khoa', icon: '🧸', trangThai: 'coming-soon' },
