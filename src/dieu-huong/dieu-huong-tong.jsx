@@ -38,21 +38,21 @@ export default function DieuHuongTong({ children, phanHeHienTai, setPhanHeHienTa
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: 'transparent',
   },
   mainBody: {
     flex: 1,
   },
   sidebarWrapper: {
-    width: 260,
-    backgroundColor: '#FFFFFF',
-    borderRightWidth: 1,
-    borderRightColor: '#E2E8F0',
+    width: 278,
+    paddingVertical: 10,
+    paddingLeft: 10,
+    backgroundColor: 'transparent',
   },
   content: {
     flex: 1,
     flexDirection: 'column',
-    backgroundColor: '#F1F5F9',
+    backgroundColor: 'transparent',
     overflow: 'hidden',
   },
   vungNguCanh: {
@@ -60,6 +60,6 @@ const styles = StyleSheet.create({
   },
   loadingBox: {
     flex: 1,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: 'transparent',
   },
 });

@@ -10,7 +10,7 @@ const KEY_ACTIVE = 'CHỈ_ĐẠO_ĐANG_CHẠY';
 const INPUT_TAB_OPTIONS = ['LS', 'CLS', 'VH'];
 
 const MAIN_TAB_UNIT_LABEL = {
-  DASHBOARD_AI: 'Giao ban viện',
+  DASHBOARD_AI: 'Dashboard AI (toàn viện)',
   HUDDLE_TAP_DOAN: 'Huddle tập đoàn',
 };
 

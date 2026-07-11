@@ -19,10 +19,15 @@ const DANH_SACH_KCLS = [
   "Chẩn đoán hình ảnh",
   "Xét nghiệm",
   "Dược",
-  "Dinh dưỡng tiết chế"
+  "Dinh dưỡng và tiết chế",
 ];
 
 const STORAGE_KEY_KCLS = 'KCLS_ACTIVE_TAB_PC';
+
+/** Đổi nhãn tab cũ để không mất tab đã lưu trong localStorage */
+const TEN_TAB_KCLS_CU = {
+  'Dinh dưỡng tiết chế': 'Dinh dưỡng và tiết chế',
+};
 
 export default function KclsIndex() {
   // =========================================================================
@@ -36,8 +41,9 @@ export default function KclsIndex() {
 
     const restoreSelectedKhoa = async () => {
       const saved = await Promise.resolve(layDuLieu(STORAGE_KEY_KCLS, DANH_SACH_KCLS[0]));
-      if (mounted && typeof saved === 'string' && DANH_SACH_KCLS.includes(saved)) {
-        setSelectedKhoa(saved);
+      const chuanHoa = typeof saved === 'string' ? (TEN_TAB_KCLS_CU[saved] || saved) : saved;
+      if (mounted && typeof chuanHoa === 'string' && DANH_SACH_KCLS.includes(chuanHoa)) {
+        setSelectedKhoa(chuanHoa);
       }
     };
 
@@ -60,7 +66,7 @@ export default function KclsIndex() {
         return <KhoaXetNghiem />;
       case "Dược":
         return <KhoaDuoc />;
-      case "Dinh dưỡng tiết chế":
+      case "Dinh dưỡng và tiết chế":
         return <KhoaDinhDuongTietChe />;
       default:
         return (

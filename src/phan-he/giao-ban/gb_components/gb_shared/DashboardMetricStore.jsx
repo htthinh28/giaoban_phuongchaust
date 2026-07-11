@@ -45,7 +45,7 @@ export const DASHBOARD_METRIC_ROWS = [
   { key: DASHBOARD_METRIC_KEY.TONG_LUOT_PHAU_THUAT, label: 'Tổng lượt phẫu thuật' },
   { key: DASHBOARD_METRIC_KEY.TONG_LUOT_NHAP_VIEN, label: 'Tổng lượt nhập viện' },
   { key: DASHBOARD_METRIC_KEY.TONG_BENH_NHAN_NOI_TRU, label: 'Tổng bệnh nhân nội trú' },
-  { key: DASHBOARD_METRIC_KEY.TONG_CA_BENH_THEO_DOI, label: 'Tổng số ca bệnh theo dõi' },
+  { key: DASHBOARD_METRIC_KEY.TONG_CA_BENH_THEO_DOI, label: 'Tổng ca bệnh nặng (SBAR / theo dõi)' },
   { key: DASHBOARD_METRIC_KEY.TONG_CA_PHAU_THUAT, label: 'Tổng ca phẫu thuật' },
   { key: DASHBOARD_METRIC_KEY.TONG_CA_NOI_SOI_TIEU_HOA, label: 'Tổng số ca nội soi tiêu hóa' },
   { key: DASHBOARD_METRIC_KEY.TONG_GOI_SANH, label: 'Tổng gói sanh' },

@@ -433,7 +433,7 @@ Trả lời bằng tiếng Việt, ngắn gọn, rõ ràng, dùng định dạng
               </TouchableOpacity>
               {!!aiKetQua && (
                 <View style={s.aiResultBox}>
-                  <Text style={s.aiResultTitle}>{'📋 Thực đơn từ AI Dinh dưỡng'}</Text>
+                  <Text style={s.aiResultTitle}>{'📋 Thực đơn từ AI dinh dưỡng'}</Text>
                   <Text style={s.aiResultText}>{aiKetQua}</Text>
                   <TouchableOpacity style={s.aiApplyBtn} onPress={apDungMenuAI}>
                     <Text style={s.aiApplyBtnText}>{'📥 Áp dụng vào lưới thực đơn 7 ngày'}</Text>

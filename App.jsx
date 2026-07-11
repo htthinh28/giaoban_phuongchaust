@@ -3,6 +3,7 @@ import { StatusBar, StyleSheet, Text, View } from 'react-native';
 
 import { PHAN_HE_HE_THONG } from './src/cau-hinh/hang-so-he-thong';
 import DieuHuongTong from './src/dieu-huong/dieu-huong-tong';
+import NenBoiCanhMorph from './src/thanh-phan-dung-chung/nen-boi-canh-morph';
 import VungLamViec from './src/thanh-phan-dung-chung/vung-lam-viec';
 import { usePersistentWebRouteState } from './src/tien-ich/dieu-huong-web';
 
@@ -43,14 +44,16 @@ export default function App() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
+      <StatusBar barStyle="dark-content" backgroundColor="transparent" translucent />
       <AppErrorBoundary>
-        <DieuHuongTong
-          phanHeHienTai={phanHeHienTai}
-          setPhanHeHienTai={setPhanHeHienTai}
-        >
-          <VungLamViec moduleHienTai={phanHeHienTai} />
-        </DieuHuongTong>
+        <NenBoiCanhMorph>
+          <DieuHuongTong
+            phanHeHienTai={phanHeHienTai}
+            setPhanHeHienTai={setPhanHeHienTai}
+          >
+            <VungLamViec moduleHienTai={phanHeHienTai} />
+          </DieuHuongTong>
+        </NenBoiCanhMorph>
       </AppErrorBoundary>
     </View>
   );
@@ -59,7 +62,7 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: 'transparent',
   },
   errorWrap: {
     flex: 1,

@@ -138,9 +138,9 @@ export default function KhoaDinhDuongTietChe() {
       await saveDashboardMetricForDate(DASHBOARD_METRIC_KEY.DINH_DUONG_TONG_SUAT_AN, tongSoCa);
       await saveHuddleSubmissionForDate({
         departmentId: 'DINH_DUONG_TIET_CHE',
-        departmentName: 'Khoa Dinh dưỡng tiết chế',
+        departmentName: 'Khoa Dinh dưỡng và tiết chế',
         pillarKey: HUDDLE_PILLAR_KEY.VAN_HANH_XUAT_SAC,
-        title: 'Báo cáo vận hành Dinh dưỡng tiết chế',
+        title: 'Báo cáo vận hành Dinh dưỡng và tiết chế',
         reportedAt: payload.capNhatLuc,
         summaryItems: createSummaryItems([
           { label: 'Tổng suất ăn / lượt tư vấn', value: tongSoCa.toLocaleString('vi-VN') },
@@ -156,15 +156,15 @@ export default function KhoaDinhDuongTietChe() {
         sourcePayload: payload,
       });
 
-      Alert.alert('Th\u00e0nh c\u00f4ng', ' Đã lưu và đồng bộ báo cáo Khoa Dinh dưỡng.');
+      Alert.alert('Th\u00e0nh c\u00f4ng', ' Đã lưu và đồng bộ báo cáo khoa Dinh dưỡng và tiết chế.');
     } catch (_error) {
-      Alert.alert('Lỗi', 'Không thể lưu dữ liệu Khoa Dinh dưỡng.');
+      Alert.alert('Lỗi', 'Không thể lưu dữ liệu khoa Dinh dưỡng và tiết chế.');
     }
   };
   return (
     <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
       <View style={styles.formHeader}>
-        <Text style={styles.formTitle}>BÁO CÁO: KHOA DINH DƯỠNG TIẾT CHẾ</Text>
+        <Text style={styles.formTitle}>BÁO CÁO: KHOA DINH DƯỠNG VÀ TIẾT CHẾ</Text>
       </View>
 
       {/* SECTION I: THÀNH PHẦN CA TRỰC */}

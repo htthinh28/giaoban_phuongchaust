@@ -186,7 +186,7 @@ export function cpGeneratePatientPlanHtml({ patient = {}, summary = {}, pathwayN
       <meta charset="UTF-8" />
       <title>${escapeHtml(pathwayName)} - ${escapeHtml(patient.tenBN || '')}</title>
       <style>
-        body { font-family: Arial, sans-serif; background: ${COLORS.primaryLight}; color: #1f2937; padding: 24px; }
+        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: ${COLORS.primaryLight}; color: #1f2937; padding: 24px; }
         .sheet { max-width: 900px; margin: 0 auto; background: rgba(255,255,255,0.96); border: 1px solid rgba(214,51,132,0.15); border-radius: 24px; padding: 28px; }
         .hero { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
         .brand { color: ${COLORS.primaryDark}; font-size: 28px; font-weight: 800; }

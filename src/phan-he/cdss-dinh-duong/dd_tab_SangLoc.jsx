@@ -540,7 +540,7 @@ export default function DdTabSangLoc({ benhNhan: bnProp, setBenhNhan: setBnProp 
         </View>
       )}
 
-      <Text style={s.pageTitle}>🔍 Sàng lọc & Đánh giá Dinh dưỡng</Text>
+      <Text style={s.pageTitle}>🔍 Sàng lọc & đánh giá dinh dưỡng</Text>
       <Text style={s.pageSubTitle}>Phân hệ 1 · Nutritional Screening & Assessment</Text>
 
       <View style={s.card}>

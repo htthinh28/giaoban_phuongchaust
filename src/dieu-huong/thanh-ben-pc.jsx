@@ -3,16 +3,23 @@
  * PHƯƠNG CHÂU IOS FIX: Loại bỏ dấu tiếng Việt trong code để sửa lỗi 'from' expected
  */
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image, Platform } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image } from 'react-native';
 
 // PHƯƠNG CHÂU IOS FIX 1: Đổi CấuHình thành CauHinh (Không dấu)
 import * as CauHinh from '../cau-hinh/hang-so-he-thong';
+import { kinhThanhBen, kinhTheNhe, morphNutChon, morphNutLom } from '../cau-hinh/giao-dien-morphism';
 import * as KhoLuuTru from '../kho-du-lieu/luu-tru-nguoi-dung';
 
 // PHƯƠNG CHÂU IOS FIX 2: Fallback an toàn
 const MAU = CauHinh?.MAU_SAC || { chinh: '#E3007B', chu: '#1E293B' };
 const DANH_SACH = CauHinh?.PHAN_HE_HE_THONG || [];
 const LOGO_URL = CauHinh?.URL_LOGO || '';
+
+const KINH_SIDEBAR = kinhThanhBen();
+const M_LOM = morphNutLom();
+const M_CHON = morphNutChon();
+const KINH_CHAN = kinhTheNhe(0.22);
+const KINH_USER = kinhTheNhe(0.26);
 
 export default function ThanhBenPC({ phanHeHienTai, setPhanHeHienTai }) {
   // Lấy dữ liệu an toàn qua Optional Chaining
@@ -70,47 +77,48 @@ export default function ThanhBenPC({ phanHeHienTai, setPhanHeHienTai }) {
 }
 
 const styles = StyleSheet.create({
-  container: { 
-    width: 260, 
-    backgroundColor: '#FFF', 
-    borderRightWidth: 1, 
-    borderRightColor: '#F1F5F9',
-    height: '100%'
+  container: {
+    flex: 1,
+    width: '100%',
+    maxWidth: 268,
+    borderRadius: 22,
+    overflow: 'hidden',
+    ...KINH_SIDEBAR,
   },
-  logoArea: { 
-    padding: 20, 
+  logoArea: {
+    ...KINH_CHAN,
+    padding: 20,
     alignItems: 'center',
-    borderBottomWidth: 1, 
-    borderBottomColor: '#F1F5F9', 
-    marginBottom: 15 
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(255, 255, 255, 0.4)',
+    marginBottom: 12,
   },
   logoImg: { width: 60, height: 60, marginBottom: 10 },
   brandName: { fontSize: 16, fontWeight: 'bold', color: MAU.chinh },
   menuScroll: { flex: 1 },
   menuGroupTitle: { fontSize: 11, color: '#000000', paddingHorizontal: 20, marginBottom: 10, fontWeight: 'bold' },
-  menuItem: { 
-    flexDirection: 'row', 
-    alignItems: 'center', 
-    padding: 12, 
-    marginHorizontal: 10, 
-    borderRadius: 8,
-    marginBottom: 6
+  menuItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 12,
+    marginHorizontal: 10,
+    borderRadius: 14,
+    marginBottom: 8,
+    ...M_LOM,
   },
-  menuItemActive: { 
-    backgroundColor: MAU.chinh,
-    ...Platform.select({
-      web: { boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }
-    })
+  menuItemActive: {
+    ...M_CHON,
+    borderRadius: 14,
   },
   menuIcon: { fontSize: 18, marginRight: 12 },
   menuText: { fontSize: 14, color: '#1E293B', fontWeight: '600' },
   menuTextActive: { color: '#FFF' },
-  userArea: { 
-    flexDirection: 'row', 
-    padding: 20, 
-    borderTopWidth: 1, 
-    borderTopColor: '#F1F5F9',
-    backgroundColor: '#FAFAFA' 
+  userArea: {
+    ...KINH_USER,
+    flexDirection: 'row',
+    padding: 20,
+    borderTopWidth: 1,
+    borderTopColor: 'rgba(255, 255, 255, 0.45)',
   },
   avatar: { width: 35, height: 35, borderRadius: 17, backgroundColor: '#E2E8F0', justifyContent: 'center', alignItems: 'center', marginRight: 10 },
   userName: { fontSize: 13, fontWeight: 'bold', color: '#1E293B' },

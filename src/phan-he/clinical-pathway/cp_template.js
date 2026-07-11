@@ -18,9 +18,16 @@ export const COLORS = {
   glassLine: 'rgba(255, 255, 255, 0.65)',
 };
 
-export const TITLE_FONT = Platform.OS === 'web' ? 'Montserrat, system-ui, sans-serif' : FONT_CHU.chinh;
-export const BODY_FONT = Platform.OS === 'web' ? 'Nunito Sans, system-ui, sans-serif' : FONT_CHU.chinh;
-export const MONO_FONT = Platform.OS === 'web' ? 'Consolas, Menlo, monospace' : 'Courier';
+/**
+ * Dùng thống nhất FONT_CHU (System / stack web) — Montserrat/Nunito không được embed
+ * nên trình duyệt hay bị lệch dấu tiếng Việt hoặc độ đậm nhân tạo.
+ */
+export const TITLE_FONT = FONT_CHU.chinh;
+export const BODY_FONT = FONT_CHU.chinh;
+export const MONO_FONT =
+  Platform.OS === 'web'
+    ? 'ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, Menlo, Monaco, monospace'
+    : 'Courier';
 
 export const WORKSPACES = [
   { id: 'TIEP_NHAN', short: 'B1', title: 'Sàng lọc & Đánh giá Điều dưỡng', icon: '\uD83E\uDE7A', range: 'I, III-V', subtitle: 'Phần hệ 1 - Nutritional Screening & Assessment. Điều dưỡng tiếp nhận, đo sinh hiệu, cân đo, đánh giá đau, té ngã, tự tử và sàng lọc dinh dưỡng.' },

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { kinhTabNgang, kinhTheNhe } from '../../cau-hinh/giao-dien-morphism';
 import { FONT_CHU, MAU_SAC } from '../../cau-hinh/hang-so-he-thong';
+import { usePersistentWebRouteState } from '../../tien-ich/dieu-huong-web';
 import TabSangLoc from './dd_tab_SangLoc';
 import TabDashboardTheoDoi from './dd_tab_DashboardTheoDoi';
 import TabNCP from './dd_tab_NCP';
@@ -8,7 +10,9 @@ import TabTietChe from './dd_tab_TietChe';
 import TabTongHopInAn from './dd_tab_TongHopInAn';
 import TabQuanLyChatLuong from './dd_tab_QuanLyChatLuong';
 import TabQuanLyHoatDong from './dd_tab_QuanLyHoatDong';
-import { usePersistentWebRouteState } from '../../tien-ich/dieu-huong-web';
+
+const KINH_HDR = kinhTheNhe(0.48);
+const KINH_TAB_ROW = kinhTabNgang();
 
 // Cấu trúc thông tin bệnh nhân chuẩn HIS — dùng chung toàn bộ module
 const BENH_NHAN_MAC_DINH = {
@@ -33,8 +37,8 @@ const BENH_NHAN_MAC_DINH = {
 };
 
 const DANH_SACH_TAB = [
-  { id: 'SANG_LOC', ten: 'Sàng lọc & Đánh giá', icon: '🔍', mo_ta: 'NRS-2002 · DD-04 WHO · MNA-SF · Thai kỳ' },
   { id: 'DASHBOARD', ten: 'Dashboard theo dõi', icon: '📊', mo_ta: 'Nội trú · Ngoại trú · Thực đơn · Suất ăn' },
+  { id: 'SANG_LOC', ten: 'Sàng lọc & Đánh giá', icon: '🔍', mo_ta: 'NRS-2002 · DD-04 WHO · MNA-SF · Thai kỳ' },
   { id: 'NCP', ten: 'Chỉ định & Can thiệp', icon: '🥗', mo_ta: 'NCP · QĐ 4930 · Tương tác thuốc' },
   { id: 'TIET_CHE', ten: 'Tiết chế & Cung ứng', icon: '🍽️', mo_ta: 'Thực đơn tuần · Xuất ăn · ATTP' },
   { id: 'QL_CL', ten: 'Quản lý chất lượng', icon: '📈', mo_ta: 'BYT · JCI v8 · Báo cáo tự động' },
@@ -43,7 +47,7 @@ const DANH_SACH_TAB = [
 ];
 
 export default function CdssManHinhChinh() {
-  const [tabHienTai, setTabHienTai] = usePersistentWebRouteState('ddTab', 'SANG_LOC', DANH_SACH_TAB.map((item) => item.id));
+  const [tabHienTai, setTabHienTai] = usePersistentWebRouteState('ddTab', 'DASHBOARD', DANH_SACH_TAB.map((item) => item.id));
   const [benhNhan, setBenhNhan] = useState(BENH_NHAN_MAC_DINH);
 
   const renderNoiDung = () => {
@@ -55,7 +59,7 @@ export default function CdssManHinhChinh() {
       case 'QL_CL': return <TabQuanLyChatLuong />;
       case 'QL_HD': return <TabQuanLyHoatDong />;
       case 'TONG_HOP': return <TabTongHopInAn benhNhan={benhNhan} />;
-      default: return <TabSangLoc benhNhan={benhNhan} setBenhNhan={setBenhNhan} />;
+      default: return <TabDashboardTheoDoi />;
     }
   };
 
@@ -68,7 +72,7 @@ export default function CdssManHinhChinh() {
         <View style={styles.headerLeft}>
           <Text style={styles.moduleIcon}>🍎</Text>
           <View>
-            <Text style={styles.moduleTen}>Dinh dưỡng Lâm sàng</Text>
+            <Text style={styles.moduleTen}>Dinh dưỡng lâm sàng</Text>
             <Text style={styles.moduleSub}>Clinical Nutrition Decision Support</Text>
           </View>
         </View>
@@ -105,21 +109,26 @@ export default function CdssManHinhChinh() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#E7EEF5' },
+  container: { flex: 1, backgroundColor: 'transparent' },
 
   orbTop: {
     position: 'absolute', top: -40, right: -20, width: 180, height: 180,
-    borderRadius: 999, backgroundColor: 'rgba(14,165,233,0.14)',
+    borderRadius: 999, backgroundColor: `${MAU_SAC.chinh}22`,
   },
   orbBottom: {
     position: 'absolute', bottom: 80, left: -30, width: 220, height: 220,
-    borderRadius: 999, backgroundColor: 'rgba(15,118,110,0.12)',
+    borderRadius: 999, backgroundColor: 'rgba(14,165,233,0.16)',
   },
 
   moduleHeader: {
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-    backgroundColor: 'rgba(255,255,255,0.56)', paddingHorizontal: 16, paddingVertical: 12,
-    borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.45)',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(255, 255, 255, 0.5)',
+    ...KINH_HDR,
   },
   headerLeft: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   moduleIcon: { fontSize: 28 },
@@ -128,7 +137,9 @@ const styles = StyleSheet.create({
   jciBadge: { backgroundColor: 'rgba(255,255,255,0.5)', paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, borderWidth: 1, borderColor: MAU_SAC.chinh },
   jciBadgeText: { fontFamily: FONT_CHU.chinh, fontSize: 11, fontWeight: '700', color: MAU_SAC.chinh },
 
-  tabContainer: { backgroundColor: 'rgba(255,255,255,0.38)', borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.45)' },
+  tabContainer: {
+    ...KINH_TAB_ROW,
+  },
   tabItem: {
     paddingHorizontal: 14, paddingVertical: 10,
     borderBottomWidth: 3, borderBottomColor: 'transparent',

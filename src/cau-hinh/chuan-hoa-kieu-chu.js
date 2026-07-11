@@ -6,11 +6,13 @@ if (!globalThis[STYLE_PATCH_FLAG]) {
   const React = require('react');
   const jsxRuntime = require('react/jsx-runtime');
   const jsxDevRuntime = require('react/jsx-dev-runtime');
-  const { StyleSheet, Text, TextInput } = require('react-native');
+  const { Platform, StyleSheet, Text, TextInput } = require('react-native');
+  const { FONT_CHU } = require('./hang-so-he-thong');
 
   const MAU_CHU_DEN = '#000000';
-  const CO_CHU_TOI_THIEU = 12;
-  const CO_CHU_TOI_DA = 14;
+  /** Giữ chữ đủ lớn để đọc; không ép trần 14px (làm vỡ tiêu đề, số liệu, bảng). */
+  const CO_CHU_TOI_THIEU = 11;
+  const CO_CHU_TOI_DA = 56;
   const DO_SANG_TOI_THIEU_DOI_MAU = 0.08;
   const DO_SANG_TOI_DA_DOI_MAU = 0.96;
   const CHENH_LECH_RGB_TOI_DA_MAU_XAM = 48;
@@ -254,6 +256,19 @@ if (!globalThis[STYLE_PATCH_FLAG]) {
       if (coChuMoi !== styleValue.fontSize) {
         styleMoi = styleMoi === styleValue ? { ...styleValue } : styleMoi;
         styleMoi.fontSize = coChuMoi;
+      }
+    }
+
+    if (Platform.OS === 'web' && typeof styleValue.fontFamily === 'string') {
+      const ff = styleValue.fontFamily.trim();
+      const laFontHeThongHoacChuaTai =
+        ff === 'System' ||
+        ff === 'UIFontTextStyleBody' ||
+        ff === '.SF UI Text' ||
+        /montserrat|nunito(\s+sans)?/i.test(ff);
+      if (laFontHeThongHoacChuaTai) {
+        styleMoi = styleMoi === styleValue ? { ...styleValue } : styleMoi;
+        styleMoi.fontFamily = FONT_CHU.chinh;
       }
     }
 

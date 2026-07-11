@@ -424,7 +424,7 @@ export default function DdTabNCP({ benhNhan: bnProp, setBenhNhan: setBnProp } = 
 
   return (
     <ScrollView style={st.container} contentContainerStyle={st.scroll}>
-      <Text style={st.pageTitle}>Chỉ định & Can thiệp Dinh dưỡng</Text>
+      <Text style={st.pageTitle}>Chỉ định & can thiệp dinh dưỡng</Text>
       <Text style={st.pageSubTitle}>NCP + mã BYT + lưu ý nhà bếp + tự lưu lời dặn bác sĩ</Text>
 
       <View style={st.card}>

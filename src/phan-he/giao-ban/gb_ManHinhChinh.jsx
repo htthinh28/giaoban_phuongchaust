@@ -1,6 +1,9 @@
 import React from 'react';
-import { View, StyleSheet, ScrollView, TouchableOpacity, Text, useWindowDimensions } from 'react-native';
+import { View, StyleSheet, ScrollView, TouchableOpacity, Text, useWindowDimensions, Platform } from 'react-native';
+import { kinhTabNgang } from '../../cau-hinh/giao-dien-morphism';
 import { MAU_SAC } from '../../cau-hinh/hang-so-he-thong';
+
+const KINH_TAB = kinhTabNgang();
 import { usePersistentWebRouteState } from '../../tien-ich/dieu-huong-web';
 
 // ✅ 1. IMPORT CÁC TABS GỐC CỦA BẠN (TUYỆT ĐỐI KHÔNG ĐỂ ĐUÔI .jsx)
@@ -16,10 +19,10 @@ export default function ManHinhGiaoBan() {
   // Danh sách các tab chuẩn theo file của bạn
   const DANH_SACH_TAB = [
     { id: 'DASHBOARD_AI', ten: 'Dashboard AI', icon: 'AI' },
-    { id: 'HUDDLE_TAP_DOAN', ten: 'Bảng Huddle', icon: 'HD' },
-    { id: 'NHAP_LIEU', ten: 'Nhập liệu Giao ban', icon: 'NL' },
-    { id: 'THONG_BAO', ten: 'Thông báo', icon: 'TB' },
-    { id: 'BENH_THEO_DOI', ten: 'Bệnh theo dõi', icon: 'TD' },
+    { id: 'HUDDLE_TAP_DOAN', ten: 'Huddle tập đoàn', icon: 'HD' },
+    { id: 'NHAP_LIEU', ten: 'Nhập liệu giao ban', icon: 'NL' },
+    { id: 'THONG_BAO', ten: 'Chỉ đạo Ban Giám đốc', icon: 'TB' },
+    { id: 'BENH_THEO_DOI', ten: 'Bệnh nặng (SBAR)', icon: 'TD' },
   ];
   const [tabHienTai, setTabHienTai] = usePersistentWebRouteState('gbTab', 'DASHBOARD_AI', DANH_SACH_TAB.map((item) => item.id));
   const shouldShowDirectiveSidebar = ['DASHBOARD_AI', 'HUDDLE_TAP_DOAN', 'NHAP_LIEU'].includes(tabHienTai);
@@ -74,10 +77,36 @@ export default function ManHinhGiaoBan() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F8FAFC' },
-  tabContainer: { backgroundColor: '#FFF', borderBottomWidth: 1, borderBottomColor: '#E2E8F0' },
-  tabItem: { flexDirection: 'row', alignItems: 'center', padding: 15, borderBottomWidth: 3, borderBottomColor: 'transparent' },
-  tabActive: { borderBottomColor: MAU_SAC.chinh },
+  container: { flex: 1, backgroundColor: 'transparent' },
+  tabContainer: {
+    ...KINH_TAB,
+  },
+  tabItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    marginHorizontal: 4,
+    marginVertical: 6,
+    borderRadius: 14,
+    borderBottomWidth: 3,
+    borderBottomColor: 'transparent',
+  },
+  tabActive: {
+    borderBottomColor: MAU_SAC.chinh,
+    borderRadius: 14,
+    backgroundColor: 'rgba(255, 255, 255, 0.52)',
+    ...Platform.select({
+      web: {
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
+        boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.7)',
+      },
+      default: {
+        backgroundColor: 'rgba(255, 255, 255, 0.92)',
+      },
+    }),
+  },
   tabIcon: { marginRight: 8, fontSize: 16, fontFamily: 'System' },
   tabText: { fontFamily: 'System', fontWeight: '600', color: '#000000', fontSize: 14 },
   tabTextActive: { color: MAU_SAC.chinh, fontWeight: 'bold' },

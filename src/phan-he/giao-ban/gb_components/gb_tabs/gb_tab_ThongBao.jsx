@@ -18,8 +18,8 @@ const KEY_ARCHIVE = 'KHO_LƯU_TRỮ_CHỈ_ĐẠO';
 
 const tinhTrangThaiDoc = (item) => {
   const soKhoaDaXem = item.daXem?.length ?? 0;
-  if (soKhoaDaXem === 0) return { label: '⏳ Chưa khoa nào xác nhận', color: '#F59E0B' };
-  return { label: `✅ ${soKhoaDaXem} khoa đã xác nhận`, color: '#10B981' };
+  if (soKhoaDaXem === 0) return { label: '⏳ Chưa có khoa nào xác nhận', color: '#F59E0B' };
+  return { label: `✅ Đã có ${soKhoaDaXem} khoa xác nhận`, color: '#10B981' };
 };
 
 export default function GbTabThongBao() {

@@ -126,14 +126,14 @@ export default function VungLamViec({ moduleHienTai, phanHeHienTai }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: 'transparent',
     overflow: Platform.OS === 'web' ? 'auto' : 'visible',
   },
   placeholder: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#F8FAFC',
+    backgroundColor: 'rgba(255, 255, 255, 0.28)',
   },
   placeholderText: {
     fontSize: 16,

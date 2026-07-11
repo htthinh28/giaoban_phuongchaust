@@ -4,9 +4,9 @@
 
 export const GB_TABS = [
   { id: 'DASHBOARD', label: 'Dashboard AI' },
-  { id: 'NHAP_LIEU', label: 'Nhập Liệu' },
-  { id: 'BENH_NANG', label: 'Bệnh Nặng (SBAR)' },
-  { id: 'THONG_BAO', label: 'Chỉ Đạo BGD' }
+  { id: 'NHAP_LIEU', label: 'Nhập liệu giao ban' },
+  { id: 'BENH_NANG', label: 'Bệnh nặng (SBAR)' },
+  { id: 'THONG_BAO', label: 'Chỉ đạo Ban Giám đốc' },
 ];
 
 export const MUC_DO = {

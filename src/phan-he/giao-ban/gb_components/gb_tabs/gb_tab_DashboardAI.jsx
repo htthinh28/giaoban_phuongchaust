@@ -85,7 +85,7 @@ export default function GbTabDashboardAI() {
       { key: DASHBOARD_METRIC_KEY.TONG_LUOT_KHAM_NGOAI_TRU, label: 'NGOẠI TRÚ', color: '#0284C7' },
       { key: DASHBOARD_METRIC_KEY.TONG_LUOT_NHAP_VIEN, label: 'NHẬP VIỆN', color: '#DC2626' },
       { key: DASHBOARD_METRIC_KEY.TONG_BENH_NHAN_NOI_TRU, label: 'NỘI TRÚ', color: '#7C3AED' },
-      { key: DASHBOARD_METRIC_KEY.TONG_CA_BENH_THEO_DOI, label: 'BỆNH THEO DÕI', color: '#EA580C' },
+      { key: DASHBOARD_METRIC_KEY.TONG_CA_BENH_THEO_DOI, label: 'BỆNH NẶNG (SBAR)', color: '#EA580C' },
       { key: DASHBOARD_METRIC_KEY.TONG_CA_PHAU_THUAT, label: 'CA PHẪU THUẬT', color: '#059669' },
       { key: DASHBOARD_METRIC_KEY.TONG_LUOT_PHAU_THUAT, label: 'LƯỢT PHẪU THUẬT', color: '#D946EF' },
       { key: DASHBOARD_METRIC_KEY.TONG_CA_NOI_SOI_TIEU_HOA, label: 'NỘI SOI TIÊU HÓA', color: '#4F46E5' },
